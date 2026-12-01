@@ -10,14 +10,22 @@ from .py.explore_nodes import (
     PoiExploreString,
 )
 from .py.explorer_bridge import register_comfyui
-from .py.paste import Paste
 from .py.resize import Resize
+
+try:
+    from .py.paste import Paste
+except ModuleNotFoundError as exc:
+    if exc.name != "distmap":
+        raise
+    Paste = None
+    logging.warning(
+        "poi-nodes: skipping Paste node because optional dependency 'torch-distmap' (distmap) is not installed"
+    )
 
 
 NODE_CLASS_MAPPINGS = {
     "Crop": Crop,
     "Resize": Resize,
-    "Paste": Paste,
     "PoiExploreFloat": PoiExploreFloat,
     "PoiExploreInt": PoiExploreInt,
     "PoiExploreString": PoiExploreString,
@@ -28,7 +36,6 @@ NODE_CLASS_MAPPINGS = {
 NODE_DISPLAY_NAME_MAPPINGS = {
     "Crop": "Crop",
     "Resize": "Resize",
-    "Paste": "Paste",
     "PoiExploreFloat": "Explore Float",
     "PoiExploreInt": "Explore Int",
     "PoiExploreString": "Explore String",
@@ -36,6 +43,9 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "PoiExploreSeed": "Explore Seed",
     "PoiExploreBarrier": "Explore Barrier",
 }
+if Paste is not None:
+    NODE_CLASS_MAPPINGS["Paste"] = Paste
+    NODE_DISPLAY_NAME_MAPPINGS["Paste"] = "Paste"
 WEB_DIRECTORY = "./web"
 
 try:

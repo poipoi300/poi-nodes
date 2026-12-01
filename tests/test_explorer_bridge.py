@@ -877,5 +877,66 @@ class NodesAndFixturesTests(unittest.TestCase):
                 validate_contract(name, fixture(name))
 
 
+class PackageImportTest(unittest.TestCase):
+    def _load_package(self, extra_modules: dict[str, object]):
+        pkg_name = f"_poi_pkg_import_test_{id(extra_modules)}"
+        stub_torch = SimpleNamespace(
+            Tensor=object, nn=SimpleNamespace(functional=SimpleNamespace())
+        )
+        stub_tv_transforms = SimpleNamespace(ToPILImage=object, ToTensor=object)
+        stub_tv = SimpleNamespace(transforms=stub_tv_transforms)
+        stub_pil_image = SimpleNamespace(Image=object)
+        stub_pil = SimpleNamespace(Image=stub_pil_image)
+        injected: dict[str, object] = {
+            "torch": stub_torch,
+            "torch.nn": stub_torch.nn,
+            "torch.nn.functional": stub_torch.nn.functional,
+            "torchvision": stub_tv,
+            "torchvision.transforms": stub_tv_transforms,
+            "PIL": stub_pil,
+            "PIL.Image": stub_pil_image,
+            **extra_modules,
+        }
+        spec = importlib.util.spec_from_file_location(
+            pkg_name, ROOT / "__init__.py", submodule_search_locations=[str(ROOT)]
+        )
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, injected):
+            sys.modules[pkg_name] = module
+            try:
+                spec.loader.exec_module(module)
+            finally:
+                for key in list(sys.modules):
+                    if key == pkg_name or key.startswith(f"{pkg_name}."):
+                        sys.modules.pop(key, None)
+        return module
+
+    def test_missing_distmap_skips_paste_without_blocking_explorer_nodes(self):
+        with self.assertLogs(level="WARNING") as logs:
+            module = self._load_package({"distmap": None})
+        self.assertNotIn("Paste", module.NODE_CLASS_MAPPINGS)
+        self.assertNotIn("Paste", module.NODE_DISPLAY_NAME_MAPPINGS)
+        for expected in (
+            "Crop",
+            "Resize",
+            "PoiExploreFloat",
+            "PoiExploreInt",
+            "PoiExploreString",
+            "PoiExploreCombo",
+            "PoiExploreSeed",
+            "PoiExploreBarrier",
+        ):
+            self.assertIn(expected, module.NODE_CLASS_MAPPINGS)
+            self.assertIn(expected, module.NODE_DISPLAY_NAME_MAPPINGS)
+        self.assertTrue(any("torch-distmap" in msg for msg in logs.output))
+
+    def test_present_distmap_registers_paste(self):
+        stub_distmap = SimpleNamespace(euclidean_distance_transform=object())
+        module = self._load_package({"distmap": stub_distmap})
+        self.assertIn("Paste", module.NODE_CLASS_MAPPINGS)
+        self.assertIn("Paste", module.NODE_DISPLAY_NAME_MAPPINGS)
+
+
 if __name__ == "__main__":
     unittest.main()
