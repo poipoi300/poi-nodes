@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "layout_space_id": {
+    "model_id": "synthetic-layout-v1",
+    "dim": 3
+  },
+  "vectors": [
+    [
+      2,
+      -3,
+      6
+    ],
+    [
+      2,
+      -3,
+      6
+    ],
+    [
+      2,
+      -3,
+      6
+    ],
+    [
+      2,
+      -3,
+      6
+    ]
+  ],
+  "expected": {
+    "mean": [
+      0.2857142857142857,
+      -0.42857142857142855,
+      0.8571428571428571
+    ],
+    "rank": 0,
+    "singular_values": [],
+    "explained_variance_ratio": [],
+    "components": [
+      [],
+      [],
+      []
+    ],
+    "scale": 1.0,
+    "fit_baseline_residual": 0.0,
+    "coordinates": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}

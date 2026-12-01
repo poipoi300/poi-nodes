@@ -1,0 +1,57 @@
+{
+  "kind": "snapshot",
+  "complete": false,
+  "roots": [],
+  "session_id": "session-1",
+  "stream_epoch": 4,
+  "coord_revision": 7,
+  "panel": {
+    "revision": 1,
+    "title": "Session",
+    "summary": "2 points",
+    "stats": [],
+    "error": null,
+    "widgets": []
+  },
+  "projection": {
+    "axis_labels": ["X", "Y", "Z"],
+    "offset": 0,
+    "limit": 100,
+    "total": 2,
+    "points": [
+      {
+        "image_id": 101,
+        "point_key": "point-101",
+        "path": "",
+        "position": [1.0, 0.0, -2.0],
+        "width": null,
+        "height": null,
+        "media_type": "image",
+        "duration_seconds": null,
+        "coordinate_labels": [null, null, null],
+        "status": "unexplored",
+        "mutable_position": true
+      },
+      {
+        "image_id": 102,
+        "point_key": "point-102",
+        "path": "/media/other.png",
+        "position": [2.0, 0.0, -2.0],
+        "width": 256,
+        "height": 256,
+        "media_type": "image",
+        "duration_seconds": null,
+        "coordinate_labels": [null, null, null]
+      }
+    ]
+  },
+  "trajectories": [
+    {
+      "id": "path-1",
+      "label": "Explore",
+      "points": [[0.0, 0.0, 0.0], [1.0, 0.0, -2.0]],
+      "active": true,
+      "color": [0.25, 0.5, 1.0, 1.0]
+    }
+  ]
+}

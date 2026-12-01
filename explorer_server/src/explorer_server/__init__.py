@@ -1,0 +1,1 @@
+"""Standalone spatial workflow explorer."""

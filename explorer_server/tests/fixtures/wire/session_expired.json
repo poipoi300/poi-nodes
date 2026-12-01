@@ -1,0 +1,5 @@
+{
+  "kind": "session_expired",
+  "session_id": "session-1",
+  "reason": "Session expired after inactivity."
+}
