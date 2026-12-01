@@ -1,0 +1,51 @@
+{
+  "protocol_version": 1,
+  "boot_id": "d58080ea-0bfb-47e1-8675-2ee92d76a703",
+  "error": "revision_conflict",
+  "current_revision": 7,
+  "workflow_id": "0263a908-7ab7-4954-9237-93ec1cc1ed70",
+  "api_prompt": {
+    "1": {
+      "class_type": "PoiExploreBarrier",
+      "inputs": {
+        "token": "flush-1"
+      }
+    }
+  },
+  "ui_metadata": {
+    "workflow": {
+      "last_node_id": 1,
+      "last_link_id": 0,
+      "nodes": [
+        {
+          "id": 1,
+          "type": "PoiExploreBarrier",
+          "pos": [
+            100,
+            100
+          ],
+          "size": [
+            210,
+            58
+          ],
+          "flags": {},
+          "order": 0,
+          "mode": 0,
+          "inputs": [],
+          "outputs": [],
+          "properties": {
+            "Node name for S&R": "PoiExploreBarrier"
+          },
+          "widgets_values": [
+            "flush-1"
+          ]
+        }
+      ],
+      "links": [],
+      "groups": [],
+      "config": {},
+      "extra": {},
+      "version": 0.4
+    }
+  }
+}
