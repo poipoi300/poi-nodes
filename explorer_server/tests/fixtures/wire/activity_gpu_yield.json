@@ -1,0 +1,11 @@
+{
+  "kind": "activity",
+  "session_id": "session-1",
+  "stream_epoch": 4,
+  "seq": 12,
+  "busy_local_gpu": true,
+  "local_gpu_shared": true,
+  "evict_to_mib": 256,
+  "active_jobs": 2,
+  "message": "Rendering previews"
+}

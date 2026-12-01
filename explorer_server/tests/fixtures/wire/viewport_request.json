@@ -1,0 +1,14 @@
+{
+  "session_id": "session-1",
+  "stream_epoch": 4,
+  "coord_revision": 7,
+  "position_cube": [0.5, 1.0, -2.0],
+  "forward": [1.0, 0.0, 0.0],
+  "speed": 2.0,
+  "active": true,
+  "request_around_camera": true,
+  "nearest_point_key": "point-101",
+  "yield_ack_seq": 12,
+  "yielded": true,
+  "effective_budget_bytes": 268435456
+}
