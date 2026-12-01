@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POI Explorer bridge v1",
+  "$defs": {
+    "api_prompt": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "class_type",
+          "inputs"
+        ],
+        "properties": {
+          "class_type": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "workflow_get": {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "boot_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "workflow_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "api_prompt": {
+          "$ref": "#/$defs/api_prompt"
+        },
+        "ui_metadata": {
+          "type": "object"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "updated_at": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "protocol_version",
+        "boot_id",
+        "workflow_id",
+        "api_prompt",
+        "ui_metadata",
+        "revision",
+        "updated_at"
+      ],
+      "additionalProperties": false
+    },
+    "workflow_post_ok": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/workflow_get"
+        },
+        {
+          "properties": {
+            "workflow_id": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "updated_at": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    },
+    "workflow_post_409": {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "boot_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "workflow_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "api_prompt": {
+          "$ref": "#/$defs/api_prompt"
+        },
+        "ui_metadata": {
+          "type": "object"
+        },
+        "error": {
+          "const": "revision_conflict"
+        },
+        "current_revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "protocol_version",
+        "boot_id",
+        "workflow_id",
+        "api_prompt",
+        "ui_metadata",
+        "error",
+        "current_revision"
+      ],
+      "additionalProperties": false
+    },
+    "fingerprint_request": {
+      "type": "object",
+      "properties": {
+        "prompt": {
+          "$ref": "#/$defs/api_prompt"
+        },
+        "target_outputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mark_flushed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "additionalProperties": false
+    },
+    "fingerprint_response": {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "boot_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "env_pin_parts": {
+          "type": "object",
+          "properties": {
+            "comfyui_version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "comfyui_commit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "python_version": {
+              "type": "string"
+            },
+            "replacement_rules_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "node_schemas": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "comfyui_version",
+            "comfyui_commit",
+            "python_version",
+            "replacement_rules_sha256",
+            "node_schemas"
+          ],
+          "additionalProperties": false
+        },
+        "replaced_prompt": {
+          "$ref": "#/$defs/api_prompt"
+        },
+        "nodes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "cacheable": {
+                "type": "boolean"
+              },
+              "id_sensitive": {
+                "type": "boolean"
+              },
+              "reason": {
+                "enum": [
+                  "ok",
+                  "unknown_node_class",
+                  "not_idempotent",
+                  "custom_is_changed",
+                  "hidden_runtime_input",
+                  "hidden_prompt_metadata",
+                  "dynamic_subgraph"
+                ]
+              }
+            },
+            "required": [
+              "cacheable",
+              "id_sensitive",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "assets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "comfy_cache_stale": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "boot_id",
+        "env_pin_parts",
+        "replaced_prompt",
+        "nodes",
+        "assets",
+        "comfy_cache_stale"
+      ],
+      "additionalProperties": false
+    },
+    "runtime_state_response": {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "boot_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "native_running": {
+          "type": "boolean"
+        },
+        "queue_running_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "queue_pending_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "active_models_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "torch_reserved_free_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "explorer_clients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "protocol_version",
+        "boot_id",
+        "native_running",
+        "queue_running_ids",
+        "queue_pending_ids",
+        "active_models_count",
+        "torch_reserved_free_bytes",
+        "explorer_clients"
+      ],
+      "additionalProperties": false
+    },
+    "barrier_prompt": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "class_type": {
+            "const": "PoiExploreBarrier"
+          },
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "token": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "class_type",
+          "inputs"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

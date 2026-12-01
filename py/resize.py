@@ -2,7 +2,6 @@ from math import ceil
 import torch
 from torchvision.transforms import ToPILImage, ToTensor
 from PIL import Image
-import comfy
 from .utils import tensor2pil, pil2tensor
 
 
@@ -86,6 +85,8 @@ def sddebz_highres_fix(
 
 
 def upscale_with_model(upscale_model, image):
+    import comfy
+
     device = comfy.model_management.get_torch_device()
     upscale_model.to(device)
     # If the image has 3 dims, add batch_size:
