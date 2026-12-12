@@ -11,6 +11,7 @@ from .py.explore_nodes import (
 )
 from .py.explorer_bridge import register_comfyui
 from .py.resize import Resize
+from .py.spatial_settings import PoiSpatialChannel, PoiSpatialSettings
 
 try:
     from .py.paste import Paste
@@ -32,6 +33,8 @@ NODE_CLASS_MAPPINGS = {
     "PoiExploreCombo": PoiExploreCombo,
     "PoiExploreSeed": PoiExploreSeed,
     "PoiExploreBarrier": PoiExploreBarrier,
+    "PoiSpatialSettings": PoiSpatialSettings,
+    "PoiSpatialChannel": PoiSpatialChannel,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
     "Crop": "Crop",
@@ -42,6 +45,8 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "PoiExploreCombo": "Explore Combo",
     "PoiExploreSeed": "Explore Seed",
     "PoiExploreBarrier": "Explore Barrier",
+    "PoiSpatialSettings": "Spatial Settings",
+    "PoiSpatialChannel": "Spatial Channel",
 }
 if Paste is not None:
     NODE_CLASS_MAPPINGS["Paste"] = Paste
