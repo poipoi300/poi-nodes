@@ -57,7 +57,7 @@ class WithComfyEnvTests(unittest.TestCase):
     def setUp(self) -> None:
         tmp = tempfile.TemporaryDirectory(prefix="poi comfy env ")
         self.addCleanup(tmp.cleanup)
-        self.tmp = Path(tmp.name)
+        self.tmp = Path(tmp.name).resolve()
         self.home = self.tmp / "home"
         self.home.mkdir()
         self.report = self.tmp / "bin" / "report"
@@ -155,6 +155,60 @@ class WithComfyEnvTests(unittest.TestCase):
         out = self.parse(result.stdout)
         self.assertEqual(out["venv"], [str(venv)])
         self.assertEqual(out["cwd"], [str(nodes)])
+
+    def test_activate_may_read_unset_variables(self) -> None:
+        # Real activate scripts (uv's reads $OSTYPE) are not written for set -u.
+        comfy = self.tmp / "ComfyUI"
+        venv = make_venv(comfy)
+        with (venv / "bin" / "activate").open("a") as activate:
+            activate.write(': "$POI_UNSET_IN_ACTIVATE"\n')
+        helper = install_helper(comfy / "custom_nodes" / "poi-nodes")
+
+        result = self.run_helper(helper, str(self.report))
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.parse(result.stdout)["venv"], [str(venv)])
+
+    def test_real_venv_python_comes_first_on_path(self) -> None:
+        comfy = self.tmp / "Comfy UI"
+        venv = comfy / "venv"
+        subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(venv)], check=True)
+        helper = install_helper(comfy / "custom_nodes" / "poi-nodes")
+
+        result = self.run_helper(helper, "python", "-c", "import sys; print(sys.prefix)")
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), str(venv))
+
+    def test_relative_comfyui_dir_resolves_venv_before_cd(self) -> None:
+        comfy = self.tmp / "Comfy UI"
+        venv = make_venv(comfy)
+        nodes = self.tmp / "poi-nodes"
+        helper = install_helper(nodes)
+
+        result = self.run_helper(helper, cwd=comfy, COMFYUI_DIR=".", SHELL=str(self.report))
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        out = self.parse(result.stdout)
+        self.assertEqual(out["venv"], [str(venv)])
+        self.assertEqual(out["cwd"], [str(nodes)])
+        self.assertIn(f'. "{venv}/bin/activate"', result.stderr)
+
+    def test_comfyui_dir_dotdot_across_symlink(self) -> None:
+        real = self.tmp / "real"
+        venv = make_venv(real / "comfy")
+        sub = real / "sub"
+        sub.mkdir()
+        link = self.tmp / "link"
+        link.symlink_to(sub)
+        helper = install_helper(self.tmp / "poi-nodes")
+
+        result = self.run_helper(
+            helper, str(self.report), cwd=link, PWD=str(link), COMFYUI_DIR="../comfy"
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.parse(result.stdout)["venv"], [str(venv)])
 
     def test_no_args_starts_shell_in_nodes_dir(self) -> None:
         comfy = self.tmp / "ComfyUI"
