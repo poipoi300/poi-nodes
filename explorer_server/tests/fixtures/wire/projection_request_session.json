@@ -1,0 +1,19 @@
+{
+  "roots": [],
+  "url_catalogs": [],
+  "control_values": {"density": 2.5, "show_paths": true},
+  "activated": "show_paths",
+  "offset": 0,
+  "limit": 100,
+  "client_capabilities": [
+    "session_viewport",
+    "rootless",
+    "point_keys",
+    "delta_stream",
+    "activity_events",
+    "gpu_yield_ack",
+    "trajectories"
+  ],
+  "session_id": "session-1",
+  "stream_epoch": 3
+}

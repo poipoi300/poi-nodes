@@ -1,0 +1,41 @@
+{
+  "kind": "snapshot",
+  "complete": true,
+  "roots": ["/media"],
+  "panel": {
+    "revision": 1,
+    "title": "Arrangement",
+    "summary": "Sphere  1 pts",
+    "stats": [{"label": "shown", "value": "1 / 1"}],
+    "error": null,
+    "widgets": [
+      {
+        "kind": "toggle",
+        "id": "jitter",
+        "label": "Jitter",
+        "detail": null,
+        "value": false,
+        "disabled": false,
+        "submits": true
+      }
+    ]
+  },
+  "projection": {
+    "axis_labels": ["Longitude", "Latitude", "Depth"],
+    "offset": 0,
+    "limit": 100,
+    "total": 1,
+    "points": [
+      {
+        "image_id": 0,
+        "path": "/media/scene.png",
+        "position": [2.0, -0.5, 0.0],
+        "width": null,
+        "height": null,
+        "media_type": "image",
+        "duration_seconds": null,
+        "coordinate_labels": ["2.0", "-0.5", "0.0"]
+      }
+    ]
+  }
+}

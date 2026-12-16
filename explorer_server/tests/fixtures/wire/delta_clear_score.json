@@ -1,0 +1,9 @@
+{
+  "kind": "delta",
+  "session_id": "session-1",
+  "stream_epoch": 4,
+  "coord_revision": 7,
+  "upserts": [],
+  "removals": [],
+  "score_label": null
+}

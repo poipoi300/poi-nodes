@@ -1,0 +1,47 @@
+{
+  "protocol_version": 1,
+  "boot_id": "d58080ea-0bfb-47e1-8675-2ee92d76a703",
+  "env_pin_parts": {
+    "comfyui_version": "0.45.0",
+    "comfyui_commit": null,
+    "python_version": "3.13.18",
+    "replacement_rules_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "node_schemas": {
+      "LoadImage": "f960021ea362811878563006be784856e39583d32592f3d78d228fa6a01076e9",
+      "PreviewImage": "5c34a295ad7f36c19aff61006969d21bd9498e3d7a8368dcda75e4c5d2d0f633"
+    }
+  },
+  "replaced_prompt": {
+    "1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "source.png [input]"
+      }
+    },
+    "2": {
+      "class_type": "PreviewImage",
+      "inputs": {
+        "images": [
+          "1",
+          0
+        ]
+      }
+    }
+  },
+  "nodes": {
+    "1": {
+      "cacheable": true,
+      "id_sensitive": false,
+      "reason": "ok"
+    },
+    "2": {
+      "cacheable": true,
+      "id_sensitive": false,
+      "reason": "ok"
+    }
+  },
+  "assets": {
+    "/comfy/input/source.png": "93f7618056883ab9d5a8b26ed898586e705b462edc4e9f599e410bccce370bbd"
+  },
+  "comfy_cache_stale": false
+}

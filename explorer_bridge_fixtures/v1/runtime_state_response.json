@@ -1,0 +1,14 @@
+{
+  "protocol_version": 1,
+  "boot_id": "d58080ea-0bfb-47e1-8675-2ee92d76a703",
+  "native_running": false,
+  "queue_running_ids": [],
+  "queue_pending_ids": [
+    "ea49f0f5-7786-4f1d-b056-fe6435454144"
+  ],
+  "active_models_count": 0,
+  "torch_reserved_free_bytes": 0,
+  "explorer_clients": [
+    "poi-explorer-fixture"
+  ]
+}
