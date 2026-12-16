@@ -2,20 +2,22 @@
 # Linux port of with_comfy_env.bat: run a command (default: an interactive
 # shell) inside the ComfyUI virtualenv, starting in the poi-nodes folder.
 #
-# ComfyUI root: $COMFYUI_DIR, else three levels up from this file (the layout
-# ComfyUI/custom_nodes/poi-nodes/tests/ used on Windows), else ~/src/ComfyUI.
+# ComfyUI root: $COMFYUI_DIR, else the folder holding custom_nodes/ when this
+# checkout lives in ComfyUI/custom_nodes/ (the layout used on Windows), else
+# ~/src/ComfyUI.
 # The venv is <root>/.venv (uv) or <root>/venv.
 #
 # Usage: tests/with_comfy_env.sh [command [args...]]
 set -eu
 
-here=$(cd "$(dirname "$0")" && pwd)
-nodes_dir=$(dirname "$here")
+here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+nodes_dir=$(dirname -- "$here")
+nodes_parent=$(dirname -- "$nodes_dir")
 
 if [ -n "${COMFYUI_DIR:-}" ]; then
     root=$COMFYUI_DIR
-elif [ -d "$here/../../../.venv" ] || [ -d "$here/../../../venv" ]; then
-    root=$(cd "$here/../../.." && pwd)
+elif [ "$(basename -- "$nodes_parent")" = custom_nodes ]; then
+    root=$(dirname -- "$nodes_parent")
 else
     root=$HOME/src/ComfyUI
 fi
